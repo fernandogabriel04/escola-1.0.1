@@ -1,7 +1,6 @@
-import { CursosService } from "../services/cursos.services.js";
 export class CursosController {
-    constructor() {
-        this.service = new CursosService();
+    constructor(service) {
+        this.service = service;
     }
 
     async listarCursos(req, res) {

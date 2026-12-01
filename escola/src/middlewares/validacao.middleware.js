@@ -32,3 +32,24 @@ export function validarCurso(req, res, next) {
     }
     next();
 }
+
+export function validarTurma(req, res, next) {
+    const { codigo, semestre, vagas, cursoId } = req.body ?? {};
+    const erros = [];
+    if (typeof codigo !== "string" || codigo.trim().length < 1) {
+        erros.push("codigo deve ser um texto não vazio");
+    }
+    if (typeof semestre !== "string" || semestre.trim().length < 1) {
+        erros.push("semestre deve ser um texto não vazio");
+    }
+    if (!Number.isInteger(vagas) || vagas < 1) {
+        erros.push("vagas deve ser um inteiro maior ou igual a 1");
+    }
+    if (!Number.isInteger(cursoId) || cursoId < 1) {
+        erros.push("cursoId deve ser um inteiro maior ou igual a 1");
+    }
+    if (erros.length > 0) {
+        return res.status(400).json({ erros });
+    }
+    next();
+}

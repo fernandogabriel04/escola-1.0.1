@@ -1,8 +1,6 @@
-import {CursosRepository} from "../repository/cursos.repository.js";
-
 export class CursosService {
-    constructor() {
-        this.repository = new CursosRepository();
+    constructor(repository) {
+        this.repository = repository;
     }
     async listarTodos() {
         return await this.repository.listarTodos();
