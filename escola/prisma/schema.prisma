@@ -1,0 +1,18 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Curso {
+    id Int @id @default(autoincrement())
+    nome String @unique
+    cargaHoraria Int @map("carga_horaria") // @map: nome da COLUNA no banco
+    nivel String
+    preco Float
+    ativo Boolean @default(true)
+    @@map("cursos") // @@map: nome da TABELA no banco
+}

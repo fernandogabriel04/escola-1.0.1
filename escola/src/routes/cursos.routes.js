@@ -1,10 +1,10 @@
 import { Router } from "express";
-import { CursosRepository } from "../repositories/cursos.repository.js";
-import { CursosService } from "../services/cursos.service.js";
+import { CursosRepositoryPrisma } from "../repository/cursos.repository.prisma.js";
+import { CursosService } from "../services/cursos.services.js";
 import { CursosController } from "../controllers/cursos.controller.js";
 import { validarCurso } from "../middlewares/validacao.middleware.js";
 
-const repository = new CursosRepository();
+const repository = new CursosRepositoryPrisma();
 const service = new CursosService(repository);
 const controller = new CursosController(service);
 
