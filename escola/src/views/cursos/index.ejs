@@ -1,0 +1,15 @@
+<h1>Cursos</h1>
+<ul>
+  <% cursos.forEach(function (c) { %>
+    <li>
+      <strong><%= c.nome %></strong> (<%= c.nivel %>) — <%= c.ativo ? "ativo" : "inativo" %>
+      <ul>
+        <% if (c.turmas && c.turmas.length) { %>
+          <% c.turmas.forEach(function (t) { %>
+            <li>Turma <%= t.codigo %> · <%= t.semestre %> · <%= t.vagas %> vagas</li>
+          <% }); %>
+        <% } else { %><li><em>sem turmas</em></li><% } %>
+      </ul>
+    </li>
+  <% }); %>
+</ul>

@@ -45,4 +45,9 @@ export class TurmasController {
             res.status(error.statusCode || 500).json({ error: error.message });
         }
     }
+
+    async listarAlunos(req, res) {
+        const id = Number(req.params.id);
+        res.json(await this.service.listarAlunos(id));
+    }
 }

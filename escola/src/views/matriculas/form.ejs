@@ -1,0 +1,12 @@
+<h1>Nova matrícula</h1>
+<form method="POST" action="/matriculas">
+  <p><label>Aluno
+    <select name="alunoId" required>
+      <% alunos.forEach(function (a) { %><option value="<%= a.id %>"><%= a.nome %> (<%= a.matricula %>)</option><% }); %>
+    </select></label></p>
+  <p><label>Turma
+    <select name="turmaId" required>
+      <% turmas.forEach(function (t) { %><option value="<%= t.id %>"><%= t.codigo %> · <%= t.semestre %> — <%= t.curso.nome %></option><% }); %>
+    </select></label></p>
+  <button type="submit">Matricular</button>
+</form>

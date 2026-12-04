@@ -5,6 +5,10 @@ export class CursosRepositoryPrisma {
         return await prisma.curso.findMany({orderBy: { id: "asc" }});
     }
 
+    async listarComTurmas() {
+        return await prisma.curso.findMany({ orderBy: { id: "asc" }, include: { turmas: true } });
+    }
+
     async buscarPorId(id) {
         return await prisma.curso.findUnique({
             where: { id },
