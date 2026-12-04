@@ -53,3 +53,30 @@ export function validarTurma(req, res, next) {
     }
     next();
 }
+
+const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+export function validarCriacaoAluno(req, res, next) {
+    const { nome, email, matricula, dataNascimento } = req.body ?? {};
+    const erros = [];
+    if (typeof nome !== "string" || nome.trim().length < 3 || nome.trim().length > 80) {
+        erros.push("nome deve ser texto de 3 a 80 caracteres");
+    }
+    if (typeof email !== "string" || !EMAIL.test(email)) {
+        erros.push("email deve ter um formato válido");
+    }
+    if (typeof matricula !== "string" || !/^\d{10}$/.test(matricula)) {
+        erros.push("matricula deve ter 10 dígitos");
+    }
+    const nasc = new Date(dataNascimento);
+    if (Number.isNaN(nasc.getTime())) {
+        erros.push("dataNascimento deve ser uma data válida (AAAA-MM-DD)");
+    } else {
+        const idade = Math.floor((Date.now() - nasc.getTime()) / (365.25 * 24 * 3600 * 1000));
+        if (idade < 15) erros.push("aluno deve ter ao menos 15 anos");
+    }
+    if (erros.length > 0) {
+        return res.status(400).json({ erros });
+    }
+    next();
+}
