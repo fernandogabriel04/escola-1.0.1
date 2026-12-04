@@ -21,7 +21,7 @@ export class TurmasServices {
         if (!curso.ativo) {
             throw new Error("Curso inativo, não é possível criar turma");
         }
-        const jaExiste = await this.turmasRepository.buscarPorId(turma.id);
+        const jaExiste = await this.turmasRepository.buscarPorCodigoSemestre(turma.codigo, turma.semestre);
         if (jaExiste) {
             throw new Error("Turma já existe");
         }

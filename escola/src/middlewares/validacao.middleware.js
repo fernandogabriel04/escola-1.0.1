@@ -80,3 +80,21 @@ export function validarCriacaoAluno(req, res, next) {
     }
     next();
 }
+
+export function validarCriacaoMatricula(req, res, next) {
+    const { alunoId, turmaId, nota } = req.body ?? {};
+    const erros = [];
+    if (!Number.isInteger(alunoId) || alunoId < 1) {
+        erros.push("alunoId deve ser um inteiro válido");
+    }
+    if (!Number.isInteger(turmaId) || turmaId < 1) {
+        erros.push("turmaId deve ser um inteiro válido");
+    }
+    if (nota !== undefined && (typeof nota !== "number" || nota < 0 || nota > 10)) {
+        erros.push("nota, se enviada, deve ser um número entre 0 e 10");
+    }
+    if (erros.length > 0) {
+        return res.status(400).json({ erros });
+    }
+    next();
+}
