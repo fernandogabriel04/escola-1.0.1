@@ -1,0 +1,14 @@
+<h1><%= titulo %></h1>
+<form method="POST" action="<%= action %>">
+  <p><label>Código <input name="codigo" value="<%= dados.codigo || '' %>" required></label></p>
+  <p><label>Semestre <input name="semestre" placeholder="2026.2" value="<%= dados.semestre || '' %>" required></label></p>
+  <p><label>Vagas <input name="vagas" type="number" min="1" value="<%= dados.vagas || '' %>" required></label></p>
+  <p><label>Curso
+    <select name="cursoId" required>
+      <% cursos.forEach(function (c) { %>
+        <option value="<%= c.id %>" <%= Number(dados.cursoId) === c.id ? "selected" : "" %>><%= c.nome %><%= c.ativo ? "" : " (inativo)" %></option>
+      <% }); %>
+    </select></label></p>
+  <button type="submit">Salvar</button>
+  <a href="/turmas">cancelar</a>
+</form>

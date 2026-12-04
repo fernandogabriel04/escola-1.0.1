@@ -1,0 +1,21 @@
+<h1>Turma <%= turma.codigo %> · <%= turma.semestre %></h1>
+<p>Curso: <%= turma.curso.nome %> · <%= turma.vagas %> vagas</p>
+<h2>Alunos matriculados</h2>
+<% if (!matriculas.length) { %><p><em>nenhum aluno matriculado</em></p><% } %>
+<ul>
+  <% matriculas.forEach(function (m) { %>
+    <li>
+      <a href="/alunos/<%= m.aluno.id %>"><%= m.aluno.nome %></a>
+      — nota: <%= m.nota ?? "—" %> · <%= m.situacao %>
+      <form method="POST" action="/matriculas/<%= m.matriculaId %>/nota?_method=PATCH" style="display:inline">
+        <input type="hidden" name="turmaId" value="<%= turma.id %>">
+        <input name="nota" type="number" step="0.1" min="0" max="10" placeholder="nota" style="width:5em" value="<%= m.nota ?? '' %>">
+        <select name="situacao">
+          <% situacoes.forEach(function (s) { %><option value="<%= s %>" <%= m.situacao === s ? "selected" : "" %>><%= s %></option><% }); %>
+        </select>
+        <button type="submit">lançar</button>
+      </form>
+    </li>
+  <% }); %>
+</ul>
+<p><a href="/turmas">← Turmas</a></p>

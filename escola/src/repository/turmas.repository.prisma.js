@@ -30,4 +30,9 @@ export class TurmasRepositoryPrisma {
             data: dados,
         });
     }
+
+    async remover(id) {
+        await prisma.turma.delete({ where: { id } });
+        return true;
+    }
 }

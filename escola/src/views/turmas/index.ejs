@@ -1,0 +1,16 @@
+<h1>Turmas</h1>
+<p><a href="/turmas/nova">+ Nova turma</a></p>
+<ul>
+  <% turmas.forEach(function (t) { %>
+    <li>
+      <a href="/turmas/<%= t.id %>"><strong><%= t.codigo %></strong> · <%= t.semestre %></a>
+      — <%= t.curso.nome %> · <%= t.vagas %> vagas
+      <a href="/turmas/<%= t.id %>/editar">editar</a>
+      <form method="POST" action="/turmas/<%= t.id %>?_method=DELETE" style="display:inline"
+            onsubmit="return confirm('Excluir esta turma?')">
+        <button type="submit">excluir</button>
+      </form>
+    </li>
+  <% }); %>
+  <% if (!turmas.length) { %><li><em>nenhuma turma</em></li><% } %>
+</ul>

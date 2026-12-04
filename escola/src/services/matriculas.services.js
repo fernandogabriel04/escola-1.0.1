@@ -1,5 +1,7 @@
 import { AppError } from "../utils/AppError.js";
 
+const SITUACOES = ["CURSANDO", "APROVADO", "REPROVADO", "TRANCADO"];
+
 export class MatriculasService {
     constructor(matriculasRepository, alunosRepository, turmasRepository) {
         this.repository = matriculasRepository;
@@ -28,6 +30,12 @@ export class MatriculasService {
     }
 
     async lancarNota(id, { nota, situacao }) {
+        if (situacao !== undefined && !SITUACOES.includes(situacao)) {
+            throw new AppError(`situacao deve ser uma de: ${SITUACOES.join(", ")}`, 400);
+        }
+        if (nota !== undefined && nota !== null && (typeof nota !== "number" || nota < 0 || nota > 10)) {
+            throw new AppError("nota deve ser um número entre 0 e 10", 400);
+        }
         const m = await this.repository.buscarPorId(id);
         if (!m) throw new AppError("Matrícula não encontrada", 404);
         if (m.situacao === "TRANCADO") {

@@ -1,0 +1,13 @@
+<h1><%= aluno.nome %></h1>
+<p><%= aluno.email %> · matrícula <%= aluno.matricula %> · nascimento <%= dataISO(aluno.dataNascimento) %></p>
+<h2>Turmas</h2>
+<% if (!matriculas.length) { %><p><em>não matriculado em nenhuma turma</em></p><% } %>
+<ul>
+  <% matriculas.forEach(function (m) { %>
+    <li>
+      <a href="/turmas/<%= m.turma.id %>"><%= m.turma.codigo %> · <%= m.turma.semestre %></a>
+      — <%= m.turma.curso.nome %> · nota: <%= m.nota ?? "—" %> · <%= m.situacao %>
+    </li>
+  <% }); %>
+</ul>
+<p><a href="/alunos">← Alunos</a></p>

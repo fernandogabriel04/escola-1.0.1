@@ -1,0 +1,9 @@
+<h1><%= titulo %></h1>
+<form method="POST" action="<%= action %>">
+  <p><label>Nome <input name="nome" value="<%= dados.nome || '' %>" required></label></p>
+  <p><label>E-mail <input name="email" type="email" value="<%= dados.email || '' %>" required></label></p>
+  <p><label>Matrícula (10 dígitos) <input name="matricula" maxlength="10" value="<%= dados.matricula || '' %>" required></label></p>
+  <p><label>Data de nascimento <input name="dataNascimento" type="date" value="<%= dados.dataNascimento || '' %>" required></label></p>
+  <button type="submit">Salvar</button>
+  <a href="/alunos">cancelar</a>
+</form>

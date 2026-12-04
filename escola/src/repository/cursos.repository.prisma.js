@@ -33,4 +33,13 @@ export class CursosRepositoryPrisma {
             data: dados,
         });
     }
+
+    async remover(id) {
+        await prisma.curso.delete({ where: { id } });
+        return true;
+    }
+
+    async contarTurmas(id) {
+        return await prisma.turma.count({ where: { cursoId: id } });
+    }
 }

@@ -3,6 +3,11 @@
   <% cursos.forEach(function (c) { %>
     <li>
       <strong><%= c.nome %></strong> (<%= c.nivel %>) — <%= c.ativo ? "ativo" : "inativo" %>
+      <a href="/cursos/<%= c.id %>/editar">editar</a>
+      <form method="POST" action="/cursos/<%= c.id %>?_method=DELETE" style="display:inline"
+            onsubmit="return confirm('Excluir este curso?')">
+        <button type="submit">excluir</button>
+      </form>
       <ul>
         <% if (c.turmas && c.turmas.length) { %>
           <% c.turmas.forEach(function (t) { %>

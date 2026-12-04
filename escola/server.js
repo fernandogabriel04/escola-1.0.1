@@ -1,6 +1,7 @@
 import express from "express";
 import expressLayouts from "express-ejs-layouts";
 import session from "express-session";
+import methodOverride from "method-override";
 import flash from "connect-flash";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
@@ -19,6 +20,7 @@ app.set("layout", "layouts/base");
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true })); // corpo de FORMULÁRIO
+app.use(methodOverride("_method")); // lê ?_method=PUT|DELETE e reescreve o método
 app.use(session({ secret: "dev", resave: false, saveUninitialized: false }));
 app.use(flash());
 app.use((req, res, next) => {

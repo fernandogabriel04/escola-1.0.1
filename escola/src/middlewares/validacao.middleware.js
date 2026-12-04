@@ -33,8 +33,8 @@ export function validarCurso(req, res, next) {
     next();
 }
 
-export function validarTurma(req, res, next) {
-    const { codigo, semestre, vagas, cursoId } = req.body ?? {};
+export function errosTurma(corpo) {
+    const { codigo, semestre, vagas, cursoId } = corpo ?? {};
     const erros = [];
     if (typeof codigo !== "string" || codigo.trim().length < 1) {
         erros.push("codigo deve ser um texto não vazio");
@@ -48,6 +48,11 @@ export function validarTurma(req, res, next) {
     if (!Number.isInteger(cursoId) || cursoId < 1) {
         erros.push("cursoId deve ser um inteiro maior ou igual a 1");
     }
+    return erros;
+}
+
+export function validarTurma(req, res, next) {
+    const erros = errosTurma(req.body);
     if (erros.length > 0) {
         return res.status(400).json({ erros });
     }
@@ -56,8 +61,8 @@ export function validarTurma(req, res, next) {
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
-export function validarCriacaoAluno(req, res, next) {
-    const { nome, email, matricula, dataNascimento } = req.body ?? {};
+export function errosAluno(corpo) {
+    const { nome, email, matricula, dataNascimento } = corpo ?? {};
     const erros = [];
     if (typeof nome !== "string" || nome.trim().length < 3 || nome.trim().length > 80) {
         erros.push("nome deve ser texto de 3 a 80 caracteres");
@@ -75,6 +80,11 @@ export function validarCriacaoAluno(req, res, next) {
         const idade = Math.floor((Date.now() - nasc.getTime()) / (365.25 * 24 * 3600 * 1000));
         if (idade < 15) erros.push("aluno deve ter ao menos 15 anos");
     }
+    return erros;
+}
+
+export function validarCriacaoAluno(req, res, next) {
+    const erros = errosAluno(req.body);
     if (erros.length > 0) {
         return res.status(400).json({ erros });
     }

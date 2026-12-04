@@ -18,4 +18,14 @@ export class AlunosRepositoryPrisma {
             data: { nome, email, matricula, dataNascimento: new Date(dataNascimento) },
         });
     }
+    async atualizar(id, { nome, email, matricula, dataNascimento }) {
+        return prisma.aluno.update({
+            where: { id },
+            data: { nome, email, matricula, dataNascimento: new Date(dataNascimento) },
+        });
+    }
+    async remover(id) {
+        await prisma.aluno.delete({ where: { id } });
+        return true;
+    }
 }

@@ -1,0 +1,15 @@
+<h1>Alunos</h1>
+<p><a href="/alunos/novo">+ Novo aluno</a></p>
+<ul>
+  <% alunos.forEach(function (a) { %>
+    <li>
+      <a href="/alunos/<%= a.id %>"><strong><%= a.nome %></strong></a> (<%= a.matricula %>) — <%= a.email %>
+      <a href="/alunos/<%= a.id %>/editar">editar</a>
+      <form method="POST" action="/alunos/<%= a.id %>?_method=DELETE" style="display:inline"
+            onsubmit="return confirm('Excluir este aluno?')">
+        <button type="submit">excluir</button>
+      </form>
+    </li>
+  <% }); %>
+  <% if (!alunos.length) { %><li><em>nenhum aluno</em></li><% } %>
+</ul>

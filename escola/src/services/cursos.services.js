@@ -30,20 +30,33 @@ export class CursosService {
         }
         return await this.repository.criar(curso);
     }
-    async atualizar(id, curso) {
-        const cursoExistente = await this.repository.buscarPorId(id);
-        if (!cursoExistente) {
-            throw new AppError("Curso não encontrado", 404);
-        }
-        if (curso.nome && curso.nome !== cursoExistente.nome) {
-            const cursoComMesmoNome = await this.repository.buscarPorNome(curso.nome);
-            if (cursoComMesmoNome.length > 0) {
+    async atualizar(id, dados) {
+        const curso = await this.repository.buscarPorId(id);
+        if (!curso) throw new AppError("Curso não encontrado", 404);
+        if (dados.nome && dados.nome.trim().toLowerCase() !== curso.nome.trim().toLowerCase()) {
+            const parecidos = await this.repository.buscarPorNome(dados.nome);
+            const alvo = dados.nome.trim().toLowerCase();
+            if (parecidos.some((c) => c.id !== id && c.nome.trim().toLowerCase() === alvo)) {
                 throw new AppError("Já existe um curso com esse nome", 409);
             }
         }
-        if (curso.ativo && curso.preco === 0) {
+        if (dados.ativo === false && (await this.repository.contarTurmas(id)) > 0) {
+            throw new AppError("Não é possível desativar um curso que já tem turmas", 422);
+        }
+        const ativoFinal = dados.ativo ?? curso.ativo;
+        const precoFinal = dados.preco ?? curso.preco;
+        if (ativoFinal && precoFinal === 0) {
             throw new AppError("Curso ativo não pode ter preço zero", 422);
         }
-        return await this.repository.atualizar(id, curso);
+        return await this.repository.atualizar(id, dados);
+    }
+
+    async remover(id) {
+        const curso = await this.repository.buscarPorId(id);
+        if (!curso) throw new AppError("Curso não encontrado", 404);
+        if ((await this.repository.contarTurmas(id)) > 0) {
+            throw new AppError("Não é possível excluir um curso com turmas", 409);
+        }
+        return await this.repository.remover(id);
     }
 }

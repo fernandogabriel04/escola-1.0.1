@@ -20,4 +20,17 @@ export class MatriculasRepositoryPrisma {
     async atualizar(id, dados) {
         return prisma.matricula.update({ where: { id }, data: dados, include: { aluno: true, turma: true } });
     }
+    async listarPorAluno(alunoId) {
+        return prisma.matricula.findMany({
+            where: { alunoId },
+            include: { turma: { include: { curso: true } } },
+            orderBy: { id: "asc" },
+        });
+    }
+    async contarPorTurma(turmaId) {
+        return prisma.matricula.count({ where: { turmaId } });
+    }
+    async contarPorAluno(alunoId) {
+        return prisma.matricula.count({ where: { alunoId } });
+    }
 }

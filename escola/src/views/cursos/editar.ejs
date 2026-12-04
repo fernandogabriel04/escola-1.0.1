@@ -1,0 +1,8 @@
+<h1>Editar curso</h1>
+<form method="POST" action="/cursos/<%= dados.id %>?_method=PUT">
+  <p><label>Nome <input name="nome" value="<%= dados.nome %>" required></label></p>
+  <p><label>Carga horária <input name="cargaHoraria" type="number" value="<%= dados.cargaHoraria %>" required></label></p>
+  <p><label>Preço <input name="preco" type="number" step="0.01" value="<%= dados.preco %>" required></label></p>
+  <p><label>Ativo <input name="ativo" type="checkbox" value="true" <%= dados.ativo ? "checked" : "" %>></label></p>
+  <button type="submit">Salvar alterações</button>
+</form>
